@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "suite_name": "twip",
+    "experiment_name": "hd-full-orig040",
+    "timestamp": null
+  },
+  "env_name": "twip",
+  "env_config": {
+    "differential_ratio": 0.15,
+    "truncate_goalstep": 100,
+    "goalstep_reward": 0.1,
+    "goal_size_pos": 1.0,
+    "goal_size_vel": 1.0,
+    "pole_shaping_reward_ang": -0.005,
+    "pole_shaping_reward_vel": -0.0,
+    "soft_goal_width_vel": 0.5,
+    "cart_shaping_reward": 0.0,
+    "cart_shaping_width": 5.0
+  },
+  "agent_name": "hdsac",
+  "base_seed": 42,
+  "learn": {
+    "total_timesteps": 1000000,
+    "eval_episodes": 100,
+    "eval_interval": 10000,
+    "eval_maxsteps": 1000
+  },
+  "agent": {
+    "params": {
+      "learning_starts": 100,
+      "batch_size": 1024,
+      "train_freq": 5
+    },
+    "buffer": {
+      "buffer_size": 1000000,
+      "window_size": 1000000
+    },
+    "strategy": {
+      "name": "MultiFuture",
+      "window_size": [1, 10, 30, 50]
+    },
+    "modules": {
+      "hi": {
+        "arch": {
+          "observation_indices": [0, 1, 2, 3, 4, 5],
+          "context_indices": [],
+          "command_indices": [4, 5],
+          "reward_indices": [0]
+        },
+        "action_ranges": [
+          [-5, -5],
+          [5, 5]
+        ],
+        "gamma": 0.9995,
+        "tau": 0.005,
+        "policy_config": {
+          "eta_ratio": 0.01,
+          "phi_weight": 10.0
+        },
+        "optim_args": {
+          "lr_actor": 0.0003,
+          "lr_critic": 0.0003,
+          "lr_alpha": 0.0003,
+          "lr_phi": 0.0003
+        },
+        "reward_args": {
+          "alpha": 0
+        },
+        "use_hindsight_action": true,
+        "use_hindsight_context": false,
+        "use_residual_command": true,
+        "use_deterministic_eval": true
+      },
+      "lo": {
+        "arch": {
+          "observation_indices": [6, 7, 8, 9],
+          "context_indices": [4, 5],
+          "command_indices": [],
+          "reward_indices": [1]
+        },
+        "action_ranges": [
+          [-1, -1],
+          [1, 1]
+        ],
+        "gamma": 0.995,
+        "tau": 0.005,
+        "policy_config": {
+          "eta_ratio": 0.0,
+          "phi_weight": 0.0
+        },
+        "optim_args": {
+          "lr_actor": 0.0003,
+          "lr_critic": 0.0003,
+          "lr_alpha": 0.0003,
+          "lr_phi": 0.0003
+        },
+        "reward_args": {
+          "alpha": 5,
+          "beta": [1, 1]
+        },
+        "use_hindsight_action": false,
+        "use_hindsight_context": true,
+        "use_residual_command": false,
+        "use_deterministic_eval": true,
+        "original_context_ratio": 0.4
+      }
+    }
+  }
+}

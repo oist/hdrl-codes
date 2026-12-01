@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "suite_name": "cpnavi",
+    "experiment_name": "hd-relabel",
+    "timestamp": null
+  },
+  "env_name": "cpnavi",
+  "agent_name": "hdsac",
+  "base_seed": 42,
+  "learn": {
+    "total_timesteps": 1000000,
+    "eval_episodes": 100,
+    "eval_interval": 10000,
+    "eval_maxsteps": 500
+  },
+  "agent": {
+    "params": {"learning_starts": 100, "batch_size": 1024, "train_freq": 20 },
+    "buffer": {"buffer_size": 1000000, "window_size": 1000000 },
+    "strategy": {"name": "MultiFuture", "window_size": [10, 30, 50]},
+    "modules": {
+      "hi": {
+        "arch": {
+          "observation_indices": [0,1],
+          "context_indices": [],
+          "command_indices": [1],
+          "reward_indices": [0,1]
+        },
+        "action_ranges": [[-10], [10]],
+        "gamma": 0.9995,
+        "tau": 0.005,
+        "policy_config": {"eta_ratio": 0.0, "phi_weight": 0.0},
+        "optim_args": {"lr_actor":3e-4, "lr_critic":3e-4, "lr_alpha":3e-4, "lr_phi":3e-4},
+        "reward_args": {"alpha": 0},
+        "use_hindsight_action": true,
+        "use_hindsight_context": false
+      },
+      "lo": {
+        "arch": {
+          "observation_indices": [2,3],
+          "context_indices": [1],
+          "command_indices": [],
+          "reward_indices": [2,3]
+        },
+        "action_ranges": [[-1], [1]],
+        "gamma": 0.995,
+        "tau": 0.005,
+        "policy_config": {"eta_ratio": 0.0, "phi_weight": 0.0},
+        "optim_args": {"lr_actor":3e-4, "lr_critic":3e-4, "lr_alpha":3e-4, "lr_phi":3e-4},
+        "reward_args": {"alpha": 5, "beta": 1.0},
+        "use_hindsight_action": false,
+        "use_hindsight_context": true
+      }
+    }
+  }
+}
