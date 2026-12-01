@@ -1,2 +1,2 @@
 # hdrl-codes
-Implementations and Experiments for Hierarchically Decomposed Reinforcement Learning
+Implementations and experiments for Hierarchically Decomposed Reinforcement Learning (HDRL).
